@@ -1,55 +1,50 @@
 package com.example.antardrishti.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
-// Brand palette is intentional for this brief, so dynamic color is off — the
-// Vedic night-sky + saffron identity should hold across devices.
-
-private val DarkColors = darkColorScheme(
-    primary = Saffron,
-    onPrimary = IndigoDeep,
-    primaryContainer = SaffronDark,
-    onPrimaryContainer = Cream,
-    secondary = Maroon,
-    onSecondary = Cream,
-    tertiary = Saffron,
-    background = IndigoNight,
-    onBackground = Cream,
-    surface = IndigoDeep,
-    onSurface = Cream,
-    surfaceVariant = IndigoNight,
-    onSurfaceVariant = CreamMuted,
-    outline = LineDark,
-)
+// Vedic Harmony is a light-only design: the cream ground, mandala watermarks
+// (3–5% opacity) and gold-border-on-cream card language are all calibrated for
+// light. Dark mode is intentionally forced off rather than hand-derived.
 
 private val LightColors = lightColorScheme(
-    primary = Maroon,
-    onPrimary = Cream,
-    primaryContainer = Saffron,
-    onPrimaryContainer = IndigoDeep,
-    secondary = SaffronDark,
-    onSecondary = Cream,
-    tertiary = SaffronDark,
-    background = Cream,
-    onBackground = Ink,
-    surface = Cream,
-    onSurface = Ink,
-    surfaceVariant = CreamMuted,
-    onSurfaceVariant = InkMuted,
-    outline = Line,
+    primary = Primary,
+    onPrimary = Color.White,
+    primaryContainer = PrimaryContainer,
+    onPrimaryContainer = OnPrimaryContainer,
+    secondary = Secondary,
+    onSecondary = Color.White,
+    secondaryContainer = SecondaryContainer,
+    onSecondaryContainer = OnSecondaryContainer,
+    tertiary = Tertiary,
+    onTertiary = Color.White,
+    background = Background,
+    onBackground = OnSurface,
+    surface = Surface,
+    onSurface = OnSurface,
+    surfaceVariant = SurfaceContainer,
+    onSurfaceVariant = OnSurfaceVariant,
+    surfaceContainerLow = SurfaceContainerLow,
+    surfaceContainer = SurfaceContainer,
+    surfaceContainerHigh = SurfaceContainerHigh,
+    surfaceContainerHighest = SurfaceContainerHighest,
+    outline = Outline,
+    outlineVariant = OutlineVariant,
+    error = ErrorRed,
+    onError = Color.White,
+    surfaceTint = Primary,
 )
 
 @Composable
 fun AntarDrishtiAppTheme(
-    darkTheme: Boolean = androidx.compose.foundation.isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
+        colorScheme = LightColors,
         typography = Typography,
+        shapes = Shapes,
         content = content,
     )
 }

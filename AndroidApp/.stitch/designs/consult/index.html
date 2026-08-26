@@ -1,321 +1,392 @@
 <!DOCTYPE html>
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Consult Astrologer - Vedic Jyotish</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "on-tertiary-container": "#8c0c05",
-                      "on-surface": "#1d1d03",
-                      "on-secondary-fixed": "#221b00",
-                      "on-error-container": "#93000a",
-                      "primary-fixed": "#ffdcc2",
-                      "surface-container-low": "#f8f6c9",
-                      "on-primary-container": "#693800",
-                      "primary-fixed-dim": "#ffb77a",
-                      "tertiary": "#b22b1d",
-                      "on-primary-fixed-variant": "#6d3a00",
-                      "on-primary": "#ffffff",
-                      "secondary-container": "#fcd400",
-                      "inverse-primary": "#ffb77a",
-                      "tertiary-fixed": "#ffdad4",
-                      "error-container": "#ffdad6",
-                      "secondary-fixed-dim": "#e9c400",
-                      "secondary": "#705d00",
-                      "surface-variant": "#e6e5b9",
-                      "surface-dim": "#dedcb1",
-                      "tertiary-container": "#ff9585",
-                      "on-error": "#ffffff",
-                      "surface-bright": "#fefccf",
-                      "on-tertiary-fixed": "#410000",
-                      "outline": "#887364",
-                      "on-tertiary-fixed-variant": "#8f0f07",
-                      "error": "#ba1a1a",
-                      "on-background": "#1d1d03",
-                      "on-primary-fixed": "#2e1500",
-                      "inverse-on-surface": "#f5f3c7",
-                      "tertiary-fixed-dim": "#ffb4a8",
-                      "surface": "#fefccf",
-                      "on-secondary": "#ffffff",
-                      "primary": "#8f4e00",
-                      "surface-container-lowest": "#ffffff",
-                      "background": "#fefccf",
-                      "surface-container-high": "#eceabe",
-                      "primary-container": "#ff9933",
-                      "secondary-fixed": "#ffe16d",
-                      "on-secondary-container": "#6e5c00",
-                      "on-secondary-fixed-variant": "#544600",
-                      "on-surface-variant": "#554336",
-                      "outline-variant": "#dbc2b0",
-                      "inverse-surface": "#323214",
-                      "on-tertiary": "#ffffff",
-                      "surface-container": "#f2f0c4",
-                      "surface-tint": "#8f4e00",
-                      "surface-container-highest": "#e6e5b9"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.125rem",
-                      "lg": "0.25rem",
-                      "xl": "0.5rem",
-                      "full": "0.75rem"
-              },
-              "spacing": {
-                      "container-margin": "24px",
-                      "section-gap": "40px",
-                      "gutter": "16px",
-                      "unit": "8px"
-              },
-              "fontFamily": {
-                      "headline-md": [
-                              "Playfair Display"
-                      ],
-                      "body-lg": [
-                              "Work Sans"
-                      ],
-                      "display-lg": [
-                              "Playfair Display"
-                      ],
-                      "headline-lg-mobile": [
-                              "Playfair Display"
-                      ],
-                      "caption": [
-                              "Work Sans"
-                      ],
-                      "label-md": [
-                              "Work Sans"
-                      ],
-                      "headline-lg": [
-                              "Playfair Display"
-                      ],
-                      "body-md": [
-                              "Work Sans"
-                      ]
-              },
-              "fontSize": {
-                      "headline-md": [
-                              "24px",
-                              {
-                                      "lineHeight": "32px",
-                                      "fontWeight": "600"
-                              }
-                      ],
-                      "body-lg": [
-                              "18px",
-                              {
-                                      "lineHeight": "28px",
-                                      "fontWeight": "400"
-                              }
-                      ],
-                      "display-lg": [
-                              "48px",
-                              {
-                                      "lineHeight": "56px",
-                                      "letterSpacing": "-0.02em",
-                                      "fontWeight": "700"
-                              }
-                      ],
-                      "headline-lg-mobile": [
-                              "28px",
-                              {
-                                      "lineHeight": "36px",
-                                      "fontWeight": "700"
-                              }
-                      ],
-                      "caption": [
-                              "12px",
-                              {
-                                      "lineHeight": "16px",
-                                      "fontWeight": "400"
-                              }
-                      ],
-                      "label-md": [
-                              "14px",
-                              {
-                                      "lineHeight": "20px",
-                                      "letterSpacing": "0.05em",
-                                      "fontWeight": "500"
-                              }
-                      ],
-                      "headline-lg": [
-                              "32px",
-                              {
-                                      "lineHeight": "40px",
-                                      "fontWeight": "700"
-                              }
-                      ],
-                      "body-md": [
-                              "16px",
-                              {
-                                      "lineHeight": "24px",
-                                      "fontWeight": "400"
-                              }
-                      ]
-              }
-            },
-          }
-        }
-      </script>
-<style>
-        .mandala-bg {
-            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="%238f4e00" stroke-width="1" fill="none" opacity="0.05"/><path d="M50 10 L50 90 M10 50 L90 50 M22 22 L78 78 M22 78 L78 22" stroke="%238f4e00" stroke-width="0.5" opacity="0.05"/></svg>');
-            background-size: 200px 200px;
-        }
-    </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+<html class="light" lang="en">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>AI Astrologer - Vedic Jyotish</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        "colors": {
+                                                "on-tertiary-container": "#8c0c05",
+                                                "on-surface": "#1d1d03",
+                                                "on-secondary-fixed": "#221b00",
+                                                "on-error-container": "#93000a",
+                                                "primary-fixed": "#ffdcc2",
+                                                "surface-container-low": "#f8f6c9",
+                                                "on-primary-container": "#693800",
+                                                "primary-fixed-dim": "#ffb77a",
+                                                "tertiary": "#b22b1d",
+                                                "on-primary-fixed-variant": "#6d3a00",
+                                                "on-primary": "#ffffff",
+                                                "secondary-container": "#fcd400",
+                                                "inverse-primary": "#ffb77a",
+                                                "tertiary-fixed": "#ffdad4",
+                                                "error-container": "#ffdad6",
+                                                "secondary-fixed-dim": "#e9c400",
+                                                "secondary": "#705d00",
+                                                "surface-variant": "#e6e5b9",
+                                                "surface-dim": "#dedcb1",
+                                                "tertiary-container": "#ff9585",
+                                                "on-error": "#ffffff",
+                                                "surface-bright": "#fefccf",
+                                                "on-tertiary-fixed": "#410000",
+                                                "outline": "#887364",
+                                                "on-tertiary-fixed-variant": "#8f0f07",
+                                                "error": "#ba1a1a",
+                                                "on-background": "#1d1d03",
+                                                "on-primary-fixed": "#2e1500",
+                                                "inverse-on-surface": "#f5f3c7",
+                                                "tertiary-fixed-dim": "#ffb4a8",
+                                                "surface": "#fefccf",
+                                                "on-secondary": "#ffffff",
+                                                "primary": "#8f4e00",
+                                                "surface-container-lowest": "#ffffff",
+                                                "background": "#fefccf",
+                                                "surface-container-high": "#eceabe",
+                                                "primary-container": "#ff9933",
+                                                "secondary-fixed": "#ffe16d",
+                                                "on-secondary-container": "#6e5c00",
+                                                "on-secondary-fixed-variant": "#544600",
+                                                "on-surface-variant": "#554336",
+                                                "outline-variant": "#dbc2b0",
+                                                "inverse-surface": "#323214",
+                                                "on-tertiary": "#ffffff",
+                                                "surface-container": "#f2f0c4",
+                                                "surface-tint": "#8f4e00",
+                                                "surface-container-highest": "#e6e5b9"
+                                        },
+                                        "borderRadius": {
+                                                "DEFAULT": "0.125rem",
+                                                "lg": "0.25rem",
+                                                "xl": "0.5rem",
+                                                "full": "0.75rem"
+                                        },
+                                        "spacing": {
+                                                "container-margin": "24px",
+                                                "section-gap": "40px",
+                                                "gutter": "16px",
+                                                "unit": "8px"
+                                        },
+                                        "fontFamily": {
+                                                "headline-md": [
+                                                        "Playfair Display"
+                                                ],
+                                                "body-lg": [
+                                                        "Work Sans"
+                                                ],
+                                                "display-lg": [
+                                                        "Playfair Display"
+                                                ],
+                                                "headline-lg-mobile": [
+                                                        "Playfair Display"
+                                                ],
+                                                "caption": [
+                                                        "Work Sans"
+                                                ],
+                                                "label-md": [
+                                                        "Work Sans"
+                                                ],
+                                                "headline-lg": [
+                                                        "Playfair Display"
+                                                ],
+                                                "body-md": [
+                                                        "Work Sans"
+                                                ]
+                                        },
+                                        "fontSize": {
+                                                "headline-md": [
+                                                        "24px",
+                                                        {
+                                                                "lineHeight": "32px",
+                                                                "fontWeight": "600"
+                                                        }
+                                                ],
+                                                "body-lg": [
+                                                        "18px",
+                                                        {
+                                                                "lineHeight": "28px",
+                                                                "fontWeight": "400"
+                                                        }
+                                                ],
+                                                "display-lg": [
+                                                        "48px",
+                                                        {
+                                                                "lineHeight": "56px",
+                                                                "letterSpacing": "-0.02em",
+                                                                "fontWeight": "700"
+                                                        }
+                                                ],
+                                                "headline-lg-mobile": [
+                                                        "28px",
+                                                        {
+                                                                "lineHeight": "36px",
+                                                                "fontWeight": "700"
+                                                        }
+                                                ],
+                                                "caption": [
+                                                        "12px",
+                                                        {
+                                                                "lineHeight": "16px",
+                                                                "fontWeight": "400"
+                                                        }
+                                                ],
+                                                "label-md": [
+                                                        "14px",
+                                                        {
+                                                                "lineHeight": "20px",
+                                                                "letterSpacing": "0.05em",
+                                                                "fontWeight": "500"
+                                                        }
+                                                ],
+                                                "headline-lg": [
+                                                        "32px",
+                                                        {
+                                                                "lineHeight": "40px",
+                                                                "fontWeight": "700"
+                                                        }
+                                                ],
+                                                "body-md": [
+                                                        "16px",
+                                                        {
+                                                                "lineHeight": "24px",
+                                                                "fontWeight": "400"
+                                                        }
+                                                ]
+                                        }
+                                },
+                        }
+                }
+        </script>
+        <style>
+                .mandala-bg {
+                        background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="%238f4e00" stroke-width="1" fill="none" opacity="0.05"/><path d="M50 10 L50 90 M10 50 L90 50 M22 22 L78 78 M22 78 L78 22" stroke="%238f4e00" stroke-width="0.5" opacity="0.05"/></svg>');
+                        background-size: 200px 200px;
+                }
+        </style>
+        <style>
+                body {
+                        min-height: max(884px, 100dvh);
+                }
+        </style>
+</head>
+
 <body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col mandala-bg relative">
-<!-- Watermark Pattern Overlay -->
-<div class="fixed inset-0 z-[-1] pointer-events-none opacity-[0.03]" style="background-image: repeating-linear-gradient(45deg, #8f4e00 0, #8f4e00 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
-<!-- TopAppBar -->
-<header class="bg-surface dark:bg-surface-dim w-full top-0 sticky border-b border-outline-variant/50 transition-colors duration-200 z-40">
-<div class="flex justify-between items-center px-container-margin py-unit w-full max-w-[1200px] mx-auto">
-<div class="flex items-center gap-4">
-<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
-<img alt="User profile portrait" class="w-full h-full object-cover" data-alt="A small, circular portrait of a modern individual with subtle spiritual elements, such as a tilak or wearing earth-toned clothing. The lighting is soft and warm, capturing a calm expression. Set against a clean, light cream background. Shot in high resolution with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDocEXN1pH7G11SuQVEPe4-_gbLx4R1_q9RhfIVEHo_Vo8dOfuJw01iTogFEPeJHy5rQLxq2fxeNHFuoD6vTVFYbcpBKjOkw9ognrJnYAKVpdq1Prgq0YbSXdehbL0RelAMxbu6T_MbXncH0PRztmB0hS8IQE4zJ1COEbVT1bIdylPS5u4s3Qnf0Cu1CwUaVT4ZgSz3xqUXr7v2XcFsIJlfQ8o4sDRGj1oHudLp5JWD-ox43X7S8L8i"/>
-</div>
-<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Vedic Jyotish</h1>
-</div>
-<button class="p-2 rounded-full hover:bg-primary-container/10 transition-colors duration-200">
-<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">calendar_today</span>
-</button>
-</div>
-</header>
-<!-- Main Content -->
-<main class="flex-grow w-full max-w-[1200px] mx-auto px-container-margin py-section-gap pb-24 md:pb-section-gap">
-<div class="mb-section-gap text-center">
-<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-2">Consult Astrologers</h2>
-<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Connect with verified Vedic experts for guidance on your life's journey.</p>
-</div>
-<!-- Astrologers Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-<!-- Card 1 -->
-<div class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
-<div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
-<svg class="w-full h-full fill-primary" viewbox="0 0 100 100"><path d="M0 0 L100 0 L100 100 L50 50 Z"></path></svg>
-</div>
-<div class="flex items-start gap-4 mb-4">
-<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
-<img alt="Acharya Gupta" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a wise, middle-aged Indian astrologer wearing traditional deep Saffron robes and a prominent tilak on his forehead. He has a calm, reassuring smile. The background is a soft, blurred study room filled with ancient texts and subtle, warm candlelight. Photorealistic, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcrGrlRznLSoq6TgZYgrPKAYzmtFr3aJGlmQjPio0b8xUvJ4_ikZz0T2XGuKBydzqvUCuJZSZcBeEk768vkjvUGH5wkVEExy50KspOvZcqj23s5UlV7_MVwznOXNta__Aiyh8jOpOsWkDGDJe-9VtJ3vP6-hNskXehCN11Adk54rDiofPhpm976brLwwdhohHhQ2r4_GHWKKgf6UhRDwarx1vRYuNpn_jnX7OfFZE_LyqIkwnomlFc"/>
-</div>
-<div>
-<h3 class="font-headline-md text-primary mb-1">Acharya Gupta</h3>
-<div class="flex flex-wrap gap-2 mb-2">
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vedic</span>
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vastu</span>
-</div>
-<p class="font-body-md text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">work_history</span> 15 Yrs Exp.
-                        </p>
-</div>
-</div>
-<div class="flex justify-between items-center mt-6">
-<div class="font-body-md font-bold text-on-surface">₹50/min</div>
-<div class="flex gap-2">
-<button class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">chat</span> Chat
+        <!-- Watermark Pattern Overlay -->
+        <div class="fixed inset-0 z-[-1] pointer-events-none opacity-[0.03]"
+                style="background-image: repeating-linear-gradient(45deg, #8f4e00 0, #8f4e00 1px, transparent 0, transparent 50%); background-size: 20px 20px;">
+        </div>
+        <!-- TopAppBar -->
+        <header
+                class="bg-surface dark:bg-surface-dim w-full top-0 sticky border-b border-outline-variant/50 transition-colors duration-200 z-40">
+                <div
+                        class="flex justify-between items-center px-container-margin py-unit w-full max-w-[1200px] mx-auto">
+                        <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+                                        <img alt="User profile portrait" class="w-full h-full object-cover"
+                                                data-alt="A small, circular portrait of a modern individual with subtle spiritual elements, such as a tilak or wearing earth-toned clothing. The lighting is soft and warm, capturing a calm expression. Set against a clean, light cream background. Shot in high resolution with shallow depth of field."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDocEXN1pH7G11SuQVEPe4-_gbLx4R1_q9RhfIVEHo_Vo8dOfuJw01iTogFEPeJHy5rQLxq2fxeNHFuoD6vTVFYbcpBKjOkw9ognrJnYAKVpdq1Prgq0YbSXdehbL0RelAMxbu6T_MbXncH0PRztmB0hS8IQE4zJ1COEbVT1bIdylPS5u4s3Qnf0Cu1CwUaVT4ZgSz3xqUXr7v2XcFsIJlfQ8o4sDRGj1oHudLp5JWD-ox43X7S8L8i" />
+                                </div>
+                                <h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">
+                                        Vedic Jyotish</h1>
+                        </div>
+                        <button class="p-2 rounded-full hover:bg-primary-container/10 transition-colors duration-200">
+                                <span
+                                        class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">calendar_today</span>
                         </button>
-<button class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">call</span> Call
-                        </button>
-</div>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
-<div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
-<svg class="w-full h-full fill-primary" viewbox="0 0 100 100"><path d="M0 0 L100 0 L100 100 L50 50 Z"></path></svg>
-</div>
-<div class="flex items-start gap-4 mb-4">
-<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
-<img alt="Dr. Meera Iyer" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a serene female astrologer with silver hair, wearing an elegant maroon and gold saree. She has kind, perceptive eyes. The setting is a brightly lit, modern consultation room with minimal decor and soft morning light coming through a window. High resolution, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCndLH-8IAmRIvZCduEPFA_46IbzQqGjbGUQCGv4-rcZdzMSSAqZgnyFvWuTyR8GfX2_AA9g0fIgmb-Bro1wjcGa0HMquQ4HjZJFZjLlrepCUrMPJfmpEGC8q345mtXPVR06JXuypd3aFaHmwQspyP28tnrE7LySaE4KBql4Nq91rnZDacA1Vpupe5_pM72NJrxR54VV9wF8vDE-vTLrsfuub7_sdk2tvaUAEIQHWDgdXcBOILG5zKI"/>
-</div>
-<div>
-<h3 class="font-headline-md text-primary mb-1">Dr. Meera Iyer</h3>
-<div class="flex flex-wrap gap-2 mb-2">
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Palmistry</span>
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Tarot</span>
-</div>
-<p class="font-body-md text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">work_history</span> 22 Yrs Exp.
-                        </p>
-</div>
-</div>
-<div class="flex justify-between items-center mt-6">
-<div class="font-body-md font-bold text-on-surface">₹75/min</div>
-<div class="flex gap-2">
-<button class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">chat</span> Chat
-                        </button>
-<button class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">call</span> Call
-                        </button>
-</div>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
-<div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
-<svg class="w-full h-full fill-primary" viewbox="0 0 100 100"><path d="M0 0 L100 0 L100 100 L50 50 Z"></path></svg>
-</div>
-<div class="flex items-start gap-4 mb-4">
-<div class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
-<img alt="Pandit Rohan" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a young, modern Vedic scholar wearing a simple off-white kurta. He looks directly at the camera with confidence and clarity. The background features a subtle, abstract geometric pattern resembling a faint Kundli chart in light gold tones. Crisp, high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZj84zgphfL0oTQguWxOw6AUdEs0WIZuF61R83fTWPfNXyI_CpUc6rb55NVOtnVND1EOiBGKc2FmYCph1nOjmY8Btl307HMuQ0-I4_3F4AROPfViyWmQKXg7zcuU26MpH28KiUlcneQBLFKM5c0MIUidoepQ6gmLm9o3m5J7YqgdYAQNzC2BuohaN_X5CT0Gu5_XrjT6aQGOpnDYdMoTMNekQe0CSPeHKrX9yJwz7Dcy-EuQZ3SLh"/>
-</div>
-<div>
-<h3 class="font-headline-md text-primary mb-1">Pandit Rohan</h3>
-<div class="flex flex-wrap gap-2 mb-2">
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Kundli</span>
-<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vedic</span>
-</div>
-<p class="font-body-md text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">work_history</span> 8 Yrs Exp.
-                        </p>
-</div>
-</div>
-<div class="flex justify-between items-center mt-6">
-<div class="font-body-md font-bold text-on-surface">₹30/min</div>
-<div class="flex gap-2">
-<button class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">chat</span> Chat
-                        </button>
-<button class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">call</span> Call
-                        </button>
-</div>
-</div>
-</div>
-</div>
-</main>
-<!-- BottomNavBar (Mobile Only) -->
-<nav class="md:hidden bg-surface dark:bg-surface-container-low fixed bottom-0 w-full z-50 border-t border-secondary-fixed/30 flex justify-around items-center px-2 pb-2 pt-1 scale-95 active:scale-90 transition-transform">
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">qr_code_2</span>
-<span class="font-label-md text-label-md mt-1">Home</span>
-</a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_graph</span>
-<span class="font-label-md text-label-md mt-1">Kundli</span>
-</a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">back_hand</span>
-<span class="font-label-md text-label-md mt-1">Palmistry</span>
-</a>
-<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 hover:text-primary dark:hover:text-primary-fixed" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span>
-<span class="font-label-md text-label-md mt-1">Consult</span>
-</a>
-</nav>
-</body></html>
+                </div>
+        </header>
+        <!-- Main Content -->
+        <main
+                class="flex-grow w-full max-w-[1200px] mx-auto px-container-margin py-section-gap pb-24 md:pb-section-gap">
+                <div class="mb-section-gap text-center">
+                        <h2 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-2">Consult Astrologers
+                        </h2>
+                        <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Ask the AI Vedic
+                                expert for guidance on your life's journey.</p>
+                </div>
+                <!-- Astrologers Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                        <!-- Card 1 -->
+                        <div
+                                class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+                                <div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
+                                        <svg class="w-full h-full fill-primary" viewbox="0 0 100 100">
+                                                <path d="M0 0 L100 0 L100 100 L50 50 Z"></path>
+                                        </svg>
+                                </div>
+                                <div class="flex items-start gap-4 mb-4">
+                                        <div
+                                                class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
+                                                <img alt="Acharya Gupta" class="w-full h-full object-cover rounded-full"
+                                                        data-alt="A portrait of a wise, middle-aged Indian astrologer wearing traditional deep Saffron robes and a prominent tilak on his forehead. He has a calm, reassuring smile. The background is a soft, blurred study room filled with ancient texts and subtle, warm candlelight. Photorealistic, high quality."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcrGrlRznLSoq6TgZYgrPKAYzmtFr3aJGlmQjPio0b8xUvJ4_ikZz0T2XGuKBydzqvUCuJZSZcBeEk768vkjvUGH5wkVEExy50KspOvZcqj23s5UlV7_MVwznOXNta__Aiyh8jOpOsWkDGDJe-9VtJ3vP6-hNskXehCN11Adk54rDiofPhpm976brLwwdhohHhQ2r4_GHWKKgf6UhRDwarx1vRYuNpn_jnX7OfFZE_LyqIkwnomlFc" />
+                                        </div>
+                                        <div>
+                                                <h3 class="font-headline-md text-primary mb-1">Acharya Gupta</h3>
+                                                <div class="flex flex-wrap gap-2 mb-2">
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vedic</span>
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vastu</span>
+                                                </div>
+                                                <p class="font-body-md text-on-surface-variant flex items-center gap-1">
+                                                        <span
+                                                                class="material-symbols-outlined text-[16px]">work_history</span>
+                                                        15 Yrs Exp.
+                                                </p>
+                                        </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-6">
+                                        <div class="font-body-md font-bold text-on-surface">₹50/min</div>
+                                        <div class="flex gap-2">
+                                                <button
+                                                        class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">chat</span>
+                                                        Chat
+                                                </button>
+                                                <button
+                                                        class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">call</span>
+                                                        Call
+                                                </button>
+                                        </div>
+                                </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div
+                                class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+                                <div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
+                                        <svg class="w-full h-full fill-primary" viewbox="0 0 100 100">
+                                                <path d="M0 0 L100 0 L100 100 L50 50 Z"></path>
+                                        </svg>
+                                </div>
+                                <div class="flex items-start gap-4 mb-4">
+                                        <div
+                                                class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
+                                                <img alt="Dr. Meera Iyer"
+                                                        class="w-full h-full object-cover rounded-full"
+                                                        data-alt="A portrait of a serene female astrologer with silver hair, wearing an elegant maroon and gold saree. She has kind, perceptive eyes. The setting is a brightly lit, modern consultation room with minimal decor and soft morning light coming through a window. High resolution, professional photography."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCndLH-8IAmRIvZCduEPFA_46IbzQqGjbGUQCGv4-rcZdzMSSAqZgnyFvWuTyR8GfX2_AA9g0fIgmb-Bro1wjcGa0HMquQ4HjZJFZjLlrepCUrMPJfmpEGC8q345mtXPVR06JXuypd3aFaHmwQspyP28tnrE7LySaE4KBql4Nq91rnZDacA1Vpupe5_pM72NJrxR54VV9wF8vDE-vTLrsfuub7_sdk2tvaUAEIQHWDgdXcBOILG5zKI" />
+                                        </div>
+                                        <div>
+                                                <h3 class="font-headline-md text-primary mb-1">Dr. Meera Iyer</h3>
+                                                <div class="flex flex-wrap gap-2 mb-2">
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Palmistry</span>
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Tarot</span>
+                                                </div>
+                                                <p class="font-body-md text-on-surface-variant flex items-center gap-1">
+                                                        <span
+                                                                class="material-symbols-outlined text-[16px]">work_history</span>
+                                                        22 Yrs Exp.
+                                                </p>
+                                        </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-6">
+                                        <div class="font-body-md font-bold text-on-surface">₹75/min</div>
+                                        <div class="flex gap-2">
+                                                <button
+                                                        class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">chat</span>
+                                                        Chat
+                                                </button>
+                                                <button
+                                                        class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">call</span>
+                                                        Call
+                                                </button>
+                                        </div>
+                                </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div
+                                class="bg-surface rounded-xl border border-secondary p-6 shadow-[0_4px_12px_rgba(140,12,5,0.05)] relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+                                <div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none">
+                                        <svg class="w-full h-full fill-primary" viewbox="0 0 100 100">
+                                                <path d="M0 0 L100 0 L100 100 L50 50 Z"></path>
+                                        </svg>
+                                </div>
+                                <div class="flex items-start gap-4 mb-4">
+                                        <div
+                                                class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary p-1">
+                                                <img alt="Pandit Rohan" class="w-full h-full object-cover rounded-full"
+                                                        data-alt="A portrait of a young, modern Vedic scholar wearing a simple off-white kurta. He looks directly at the camera with confidence and clarity. The background features a subtle, abstract geometric pattern resembling a faint Kundli chart in light gold tones. Crisp, high-key lighting."
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAZj84zgphfL0oTQguWxOw6AUdEs0WIZuF61R83fTWPfNXyI_CpUc6rb55NVOtnVND1EOiBGKc2FmYCph1nOjmY8Btl307HMuQ0-I4_3F4AROPfViyWmQKXg7zcuU26MpH28KiUlcneQBLFKM5c0MIUidoepQ6gmLm9o3m5J7YqgdYAQNzC2BuohaN_X5CT0Gu5_XrjT6aQGOpnDYdMoTMNekQe0CSPeHKrX9yJwz7Dcy-EuQZ3SLh" />
+                                        </div>
+                                        <div>
+                                                <h3 class="font-headline-md text-primary mb-1">Pandit Rohan</h3>
+                                                <div class="flex flex-wrap gap-2 mb-2">
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Kundli</span>
+                                                        <span
+                                                                class="bg-primary-container text-on-primary-container px-2 py-1 rounded-DEFAULT font-label-md text-caption">Vedic</span>
+                                                </div>
+                                                <p class="font-body-md text-on-surface-variant flex items-center gap-1">
+                                                        <span
+                                                                class="material-symbols-outlined text-[16px]">work_history</span>
+                                                        8 Yrs Exp.
+                                                </p>
+                                        </div>
+                                </div>
+                                <div class="flex justify-between items-center mt-6">
+                                        <div class="font-body-md font-bold text-on-surface">₹30/min</div>
+                                        <div class="flex gap-2">
+                                                <button
+                                                        class="border border-secondary text-primary hover:bg-secondary-container/20 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">chat</span>
+                                                        Chat
+                                                </button>
+                                                <button
+                                                        class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors shadow-sm flex items-center gap-2">
+                                                        <span class="material-symbols-outlined text-[18px]">call</span>
+                                                        Call
+                                                </button>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </main>
+        <!-- BottomNavBar (Mobile Only) -->
+        <nav
+                class="md:hidden bg-surface dark:bg-surface-container-low fixed bottom-0 w-full z-50 border-t border-secondary-fixed/30 flex justify-around items-center px-2 pb-2 pt-1 scale-95 active:scale-90 transition-transform">
+                <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed"
+                        href="#">
+                        <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 0;">qr_code_2</span>
+                        <span class="font-label-md text-label-md mt-1">Home</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed"
+                        href="#">
+                        <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 0;">auto_graph</span>
+                        <span class="font-label-md text-label-md mt-1">Kundli</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed"
+                        href="#">
+                        <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 0;">back_hand</span>
+                        <span class="font-label-md text-label-md mt-1">Palmistry</span>
+                </a>
+                <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 hover:text-primary dark:hover:text-primary-fixed"
+                        href="#">
+                        <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">support_agent</span>
+                        <span class="font-label-md text-label-md mt-1">Consult</span>
+                </a>
+        </nav>
+</body>
+
+</html>

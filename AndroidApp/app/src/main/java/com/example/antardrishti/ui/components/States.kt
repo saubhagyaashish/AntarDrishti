@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LoadingBox(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+        CircularProgressIndicator(color = MaterialTheme.colorScheme.primaryContainer)
     }
 }
 
@@ -43,7 +43,7 @@ fun ErrorState(
             color = MaterialTheme.colorScheme.onSurface,
         )
         TextButton(onClick = onRetry, modifier = Modifier.padding(top = 12.dp)) {
-            Text(retryLabel)
+            Text(retryLabel, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

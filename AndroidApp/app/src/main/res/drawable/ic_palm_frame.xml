@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sacred-geometry alignment frame for the palm-reading hero. Fixed two-tone
+     palette (Deep Saffron frame, Marigold Gold markers); apply alpha at the
+     usage site. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- soft outer frame -->
+    <path
+        android:pathData="M24,24 h192 v192 h-192 Z"
+        android:strokeColor="#FF9933"
+        android:strokeAlpha="0.5"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <!-- gold corner ticks -->
+    <path
+        android:pathData="M24,54 v-22 a8,8 0 0,1 8,-8 h22"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M216,54 v-22 a8,8 0 0,0 -8,-8 h-22"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M24,186 v22 a8,8 0 0,0 8,8 h22"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M216,186 v22 a8,8 0 0,1 -8,8 h-22"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+
+    <!-- diagonal guides from corners toward centre -->
+    <path
+        android:pathData="M44,44 L78,78 M196,44 L162,78 M44,196 L78,162 M196,196 L162,162"
+        android:strokeColor="#FF9933"
+        android:strokeAlpha="0.4"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <!-- palm-centre circle -->
+    <path
+        android:pathData="M82,120 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0"
+        android:strokeColor="#FF9933"
+        android:strokeWidth="1"
+        android:fillColor="#00000000" />
+
+    <!-- central kundli diamond -->
+    <path
+        android:pathData="M120,96 L144,120 L120,144 L96,120 Z"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000" />
+
+    <!-- cardinal tick marks -->
+    <path
+        android:pathData="M120,28 v14 M120,198 v14 M28,120 h14 M198,120 h14"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000" />
+</vector>

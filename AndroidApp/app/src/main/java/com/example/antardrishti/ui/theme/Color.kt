@@ -2,18 +2,41 @@ package com.example.antardrishti.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ── Provisional Vedic Jyotish palette (refined when Stitch tokens land) ──
-// Night-sky indigo as the ground, saffron/gold as the lit accent, cream paper
-// for surfaces, maroon for emphasis. Chosen for the subject, not as a default.
+// ── Vedic Harmony palette (Stitch design system — Digital Vedic Jyotish) ──
+// "Simplistic Indian Traditional": sacred manuscript feel. Soft Cream ground,
+// Deep Saffron for action, Sacred Maroon for structure, Marigold Gold for
+// accents and borders.
 
-val Saffron = Color(0xFFE89A2C)        // primary accent — tilak gold
-val SaffronDark = Color(0xFFC97A14)
-val Maroon = Color(0xFF7A1F2B)         // emphasis — kumkum
-val IndigoNight = Color(0xFF1B1430)    // background — night sky
-val IndigoDeep = Color(0xFF120C24)
-val Cream = Color(0xFFF7F1E4)          // light surface — palm-leaf paper
-val CreamMuted = Color(0xFFEFE7D4)
-val Ink = Color(0xFF241A33)            // text on cream
-val InkMuted = Color(0xFF5A4E6B)
-val Line = Color(0xFFE0D4B8)           // hairline dividers on cream
-val LineDark = Color(0xFF332A4A)       // hairline dividers on indigo
+// Brand anchors
+val SacredMaroon = Color(0xFF800000)
+val DeepSaffron = Color(0xFFFF9933)
+val MarigoldGold = Color(0xFFFFD700)
+val SoftCream = Color(0xFFFFFDD0)
+
+// M3 role tokens (designTheme.designMd)
+val Primary = Color(0xFF8F4E00)
+val PrimaryContainer = Color(0xFFFF9933)
+val OnPrimaryContainer = Color(0xFF693800)
+val Background = Color(0xFFFEFCCF)
+val Surface = Color(0xFFFEFCCF)
+val OnSurface = Color(0xFF1D1D03)
+val OnSurfaceVariant = Color(0xFF554336)
+val Secondary = Color(0xFF705D00)
+val SecondaryContainer = Color(0xFFFCD400)
+val OnSecondaryContainer = Color(0xFF6E5C00)
+val Tertiary = Color(0xFFB22B1D)
+val Outline = Color(0xFF887364)
+val OutlineVariant = Color(0xFFDBC2B0)
+val SurfaceContainerLow = Color(0xFFF8F6C9)
+val SurfaceContainer = Color(0xFFF2F0C4)
+val SurfaceContainerHigh = Color(0xFFECEABE)
+val SurfaceContainerHighest = Color(0xFFE6E5B9)
+val ErrorRed = Color(0xFFBA1A1A)
+
+// App-specific tonal extensions used by the shared Vedic components
+val VedicGoldBorder = MarigoldGold
+val WarmShadow = SacredMaroon.copy(alpha = 0.05f)
+val MandalaTint = SacredMaroon.copy(alpha = 0.04f)
+val ChipFill = DeepSaffron.copy(alpha = 0.12f)
+val SaffronGlow = DeepSaffron.copy(alpha = 0.15f)
+val ChartHighlight = DeepSaffron.copy(alpha = 0.15f)
