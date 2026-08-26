@@ -7,15 +7,15 @@ from app.services.entitlement.models import ActionStatus
 
 
 class PalmFeaturesSchema(BaseModel):
-    """Structured descriptive fields per major palm line — what's
-    visible, not diagnostic claims (PROJECT.md §4.4: "vision LLM
-    describes palm features in a structured format")."""
+    """Structured descriptive fields per major palm line, plus an authentic
+    Hastarekha (palmistry) Bhavishyavani interpretation based on the lines."""
 
-    heart_line: str | None
-    head_line: str | None
-    life_line: str | None
-    fate_line: str | None
-    overall_impression: str | None
+    heart_line: str | None = None
+    head_line: str | None = None
+    life_line: str | None = None
+    fate_line: str | None = None
+    overall_impression: str | None = None
+    bhavishyavani: str | None = None
 
 
 class PalmReadingResponse(BaseModel):

@@ -70,7 +70,17 @@ class OllamaExtractionClient:
             estimated_cost_usd=estimate_cost("ollama", self._model, input_tokens, output_tokens),
         )
 
-        return schema.model_validate_json(response.message.content)
+        content = response.message.content.strip()
+        if content.startswith("```"):
+            first_newline = content.find("\n")
+            if first_newline != -1:
+                content = content[first_newline:].strip()
+            else:
+                content = content[3:].strip()
+            if content.endswith("```"):
+                content = content[:-3].strip()
+
+        return schema.model_validate_json(content)
 
 
 class OllamaNarrativeClient:

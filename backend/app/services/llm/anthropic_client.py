@@ -72,7 +72,16 @@ class AnthropicExtractionClient:
             ),
         )
 
-        text = "".join(block.text for block in message.content if block.type == "text")
+        text = "".join(block.text for block in message.content if block.type == "text").strip()
+        if text.startswith("```"):
+            first_newline = text.find("\n")
+            if first_newline != -1:
+                text = text[first_newline:].strip()
+            else:
+                text = text[3:].strip()
+            if text.endswith("```"):
+                text = text[:-3].strip()
+
         return schema.model_validate_json(text)
 
 

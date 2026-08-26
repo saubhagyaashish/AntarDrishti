@@ -12,6 +12,7 @@ from app.core.config import get_settings
 from app.core.db import async_session_factory
 from app.core.logging import get_logger
 from app.core.storage import ObjectStorageClient
+from app.core.worker_loop import run_coro_sync
 from app.services.entitlement.models import PalmAnalysisRequest
 from app.services.entitlement.service import EntitlementService
 from app.services.llm.factory import get_extraction_client
@@ -59,4 +60,4 @@ async def _run(palm_request_id: str) -> None:
 
 
 def process_palm_job(palm_request_id: str) -> None:
-    asyncio.run(_run(palm_request_id))
+    run_coro_sync(_run(palm_request_id))

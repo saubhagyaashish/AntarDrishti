@@ -1,0 +1,694 @@
+openapi: 3.1.0
+info:
+  title: AntarDrishti API
+  version: 0.1.0
+  description: |
+    Vedic astrology + palmistry backend. Computes real sidereal birth
+    charts (planets, houses, nakshatra, Vimshottari Dasha, yogas),
+    extracts birth data from kundali screenshots and palm-line features
+    from photos via vision LLMs, and generates personalized topic-based
+    readings — gated behind a day-pass/subscription/credit entitlement
+    system with Razorpay payments.
+
+    Authenticated endpoints expect `Authorization: Bearer <jwt>` (the
+    access token returned by `/auth/signup` or `/auth/login`). Background
+    work (reading generation, OCR, palm analysis) runs in an RQ worker
+    off the request thread; creation endpoints return HTTP 202 with a
+    request id and the client polls the corresponding GET endpoint for
+    the result.
+servers:
+  - url: http://localhost:8000
+    description: Local dev
+tags:
+  - name: Health
+  - name: Auth
+  - name: Profiles
+  - name: Account
+  - name: Reading Generation
+  - name: OCR Ingestion
+  - name: Palm Analysis
+  - name: Payments
+  - name: Teaser (Free Tier)
+
+security:
+  - bearerAuth: []
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Liveness check
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  environment: { type: string, example: development }
+                required: [status, environment]
+
+  # ───────────────────────── Auth ─────────────────────────
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Create an account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SignupRequest" }
+      responses:
+        "201":
+          description: Account created; tokens issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Log in
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200":
+          description: Tokens issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Exchange a refresh token for a new pair
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "200":
+          description: New token pair
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenResponse" }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  # ──────────────────────── Profiles ────────────────────────
+  /profiles:
+    post:
+      tags: [Profiles]
+      summary: Create a birth profile (self or family member)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BirthProfileCreateRequest" }
+      responses:
+        "201":
+          description: Birth profile created (chart computed & cached)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BirthProfileResponse" }
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+    get:
+      tags: [Profiles]
+      summary: List your birth profiles
+      responses:
+        "200":
+          description: Birth profiles (chart_summary omitted on list views)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/BirthProfileResponse" }
+
+  /profiles/{profile_id}/chart:
+    get:
+      tags: [Profiles]
+      summary: Get the full computed chart for a birth profile
+      parameters:
+        - $ref: "#/components/parameters/ProfileId"
+      responses:
+        "200":
+          description: Computed sidereal chart
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChartResult" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ──────────────────────── Account ────────────────────────
+  /account:
+    delete:
+      tags: [Account]
+      summary: Delete your account (DPDP self-serve deletion)
+      description: |
+        Anonymizes this account's PII while preserving the financial
+        ledger's row shells (no cascade delete) and hard-deletes uploaded
+        images immediately. Acts only on the authenticated caller.
+      responses:
+        "204":
+          description: Account deleted
+
+  # ──────────────────── Reading Generation ────────────────────
+  /readings:
+    post:
+      tags: [Reading Generation]
+      summary: Request a personalized reading (entitlement-gated)
+      description: |
+        Reserves entitlement (subscription → day pass → credit wallet),
+        enqueues a background LLM job, and returns immediately. Poll
+        `GET /readings/{reading_id}` for the generated text.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReadingCreateRequest" }
+      responses:
+        "202":
+          description: Reading request accepted; generation queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReadingResponse" }
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+
+  /readings/{reading_id}:
+    get:
+      tags: [Reading Generation]
+      summary: Poll for / fetch a generated reading
+      parameters:
+        - $ref: "#/components/parameters/ReadingId"
+      responses:
+        "200":
+          description: The reading (generated_text is null until the job completes)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReadingResponse" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ──────────────────── OCR Ingestion ────────────────────
+  /ocr/scan:
+    post:
+      tags: [OCR Ingestion]
+      summary: Upload a kundali screenshot for OCR extraction (entitlement-gated)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required: [file]
+      responses:
+        "202":
+          description: Scan accepted; extraction queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OcrScanResponse" }
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+
+  /ocr/scan/{ocr_id}:
+    get:
+      tags: [OCR Ingestion]
+      summary: Poll for / fetch OCR extraction results
+      parameters:
+        - $ref: "#/components/parameters/OcrId"
+      responses:
+        "200":
+          description: OCR scan (extracted_data is null until the job completes)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OcrScanResponse" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ──────────────────── Palm Analysis ────────────────────
+  /profiles/{profile_id}/palm-reading:
+    post:
+      tags: [Palm Analysis]
+      summary: Upload a palm photo for analysis (MediaPipe pre-filter + entitlement-gated)
+      parameters:
+        - $ref: "#/components/parameters/ProfileId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required: [file]
+      responses:
+        "202":
+          description: Palm reading accepted; analysis queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PalmReadingResponse" }
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /palm-reading/{palm_id}:
+    get:
+      tags: [Palm Analysis]
+      summary: Poll for / fetch palm analysis results
+      parameters:
+        - $ref: "#/components/parameters/PalmId"
+      responses:
+        "200":
+          description: Palm reading (extracted_features is null until the job completes)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PalmReadingResponse" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ──────────────────── Payments ────────────────────
+  /payments/checkout/day-pass:
+    post:
+      tags: [Payments]
+      summary: Start a day-pass checkout (₹49 / 24h unlimited)
+      responses:
+        "201":
+          description: Razorpay order created (hand to client SDK)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderCheckoutResponse" }
+        "502":
+          $ref: "#/components/responses/BadGateway"
+
+  /payments/checkout/credits:
+    post:
+      tags: [Payments]
+      summary: Start a credit-pack checkout
+      responses:
+        "201":
+          description: Razorpay order created (hand to client SDK)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderCheckoutResponse" }
+        "502":
+          $ref: "#/components/responses/BadGateway"
+
+  /payments/checkout/subscription:
+    post:
+      tags: [Payments]
+      summary: Start a subscription checkout (unlimited, ad-free)
+      responses:
+        "201":
+          description: Razorpay subscription created (hand to client SDK)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubscriptionCheckoutResponse" }
+        "422":
+          description: Subscription plan not configured
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502":
+          $ref: "#/components/responses/BadGateway"
+
+  /payments/webhooks/razorpay:
+    post:
+      tags: [Payments]
+      summary: Razorpay webhook (server-to-server, not client-facing)
+      description: |
+        Verified via HMAC signature on the raw request body. Idempotent on
+        `x-razorpay-event-id` — the only writer of Subscription.status and
+        Wallet.credit_balance for purchases. Not meant to be called by API
+        clients.
+      security: []
+      parameters:
+        - in: header
+          name: X-Razorpay-Signature
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Razorpay-Event-Id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Raw Razorpay webhook event payload.
+      responses:
+        "200":
+          description: Processed (or already_processed if a duplicate delivery)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [processed, already_processed]
+                required: [status]
+        "400":
+          description: Invalid webhook signature
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  # ──────────────────── Teaser (Free Tier) ────────────────────
+  /teaser/{sign}/{topic}:
+    get:
+      tags: [Teaser (Free Tier)]
+      summary: Get today's free, generic teaser for a sign (no auth required)
+      description: |
+        Public, no-auth, no-entitlement route — generic sign-based content
+        only, never personalized. `sign` is 0-11 (sidereal Rashi,
+        0=Mesha/Aries). Content is generated by a cheap LLM at most once
+        per (sign, topic) per UTC day and cached.
+      security: []
+      parameters:
+        - in: path
+          name: sign
+          required: true
+          schema: { type: integer, minimum: 0, maximum: 11 }
+          description: Sidereal Rashi index (0=Mesha/Aries … 11=Meena/Pisces)
+        - in: path
+          name: topic
+          required: true
+          schema: { $ref: "#/components/schemas/ReadingTopic" }
+      responses:
+        "200":
+          description: Teaser content
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TeaserResponse" }
+
+components:
+  parameters:
+    ProfileId:
+      in: path
+      name: profile_id
+      required: true
+      schema: { type: string, format: uuid }
+    ReadingId:
+      in: path
+      name: reading_id
+      required: true
+      schema: { type: string, format: uuid }
+    OcrId:
+      in: path
+      name: ocr_id
+      required: true
+      schema: { type: string, format: uuid }
+    PalmId:
+      in: path
+      name: palm_id
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    Unauthorized:
+      description: Invalid or expired token / invalid credentials
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Resource not found (or belongs to another user)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: Email already registered
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    PaymentRequired:
+      description: Insufficient entitlement (no active subscription/day pass/credits, or period cap reached)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unprocessable:
+      description: Validation/Geocoding error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    BadGateway:
+      description: Payment provider error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        detail: { type: string }
+      required: [detail]
+
+    # ── Auth ──
+    SignupRequest:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+      required: [email, password]
+    LoginRequest:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+      required: [email, password]
+    RefreshRequest:
+      type: object
+      properties:
+        refresh_token: { type: string }
+      required: [refresh_token]
+    TokenResponse:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, example: bearer }
+      required: [access_token, refresh_token, token_type]
+
+    # ── Profiles ──
+    BirthProfileCreateRequest:
+      type: object
+      properties:
+        label: { type: string, description: "e.g. 'Self', 'Spouse'" }
+        birth_date: { type: string, format: date }
+        birth_time: { type: string, format: time }
+        birth_place_text: { type: string, description: "Free-text place, geocoded to lat/long" }
+      required: [label, birth_date, birth_time, birth_place_text]
+    ChartSummary:
+      type: object
+      properties:
+        ascendant_sign: { type: integer, minimum: 0, maximum: 11 }
+        moon_sign: { type: integer, minimum: 0, maximum: 11 }
+      required: [ascendant_sign, moon_sign]
+    BirthProfileResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        birth_date: { type: string, format: date }
+        birth_time: { type: string, format: time }
+        birth_place_text: { type: string }
+        latitude: { type: number, format: double }
+        longitude: { type: number, format: double }
+        timezone: { type: string }
+        created_at: { type: string, format: date-time }
+        chart_summary:
+          oneOf:
+            - $ref: "#/components/schemas/ChartSummary"
+            - type: "null"
+      required: [id, label, birth_date, birth_time, birth_place_text, latitude, longitude, timezone, created_at]
+
+    # ── Chart ──
+    PlanetPosition:
+      type: object
+      properties:
+        body: { type: string, description: "sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu" }
+        tropical_longitude: { type: number, format: double }
+        sidereal_longitude: { type: number, format: double }
+        sign: { type: integer, minimum: 0, maximum: 11 }
+        house: { type: integer, minimum: 1, maximum: 12 }
+        nakshatra: { type: string }
+        nakshatra_pada: { type: integer, minimum: 1, maximum: 4 }
+      required: [body, tropical_longitude, sidereal_longitude, sign, house, nakshatra, nakshatra_pada]
+    AscendantInfo:
+      type: object
+      properties:
+        tropical_longitude: { type: number, format: double }
+        sidereal_longitude: { type: number, format: double }
+        sign: { type: integer, minimum: 0, maximum: 11 }
+      required: [tropical_longitude, sidereal_longitude, sign]
+    NakshatraLord:
+      type: integer
+      enum: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      description: "0=Ketu, 1=Venus, 2=Sun, 3=Moon, 4=Mars, 5=Rahu, 6=Jupiter, 7=Saturn, 8=Mercury"
+    Antardasha:
+      type: object
+      properties:
+        lord: { $ref: "#/components/schemas/NakshatraLord" }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+      required: [lord, start, end]
+    Mahadasha:
+      type: object
+      properties:
+        lord: { $ref: "#/components/schemas/NakshatraLord" }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+        antardashas:
+          type: array
+          items: { $ref: "#/components/schemas/Antardasha" }
+      required: [lord, start, end, antardashas]
+    ChartResult:
+      type: object
+      properties:
+        birth_datetime_utc: { type: string, format: date-time }
+        latitude: { type: number, format: double }
+        longitude: { type: number, format: double }
+        ayanamsha_method: { type: string, example: true_chitra_paksha }
+        house_system: { type: string, example: whole_sign }
+        ayanamsha_value: { type: number, format: double }
+        ascendant: { $ref: "#/components/schemas/AscendantInfo" }
+        planets:
+          type: array
+          items: { $ref: "#/components/schemas/PlanetPosition" }
+        dasha:
+          type: array
+          items: { $ref: "#/components/schemas/Mahadasha" }
+        yogas:
+          type: array
+          items: { type: string }
+      required: [birth_datetime_utc, latitude, longitude, ayanamsha_method, house_system, ayanamsha_value, ascendant, planets, dasha, yogas]
+
+    # ── Reading Generation ──
+    ReadingTopic:
+      type: string
+      enum: [career, marriage, health, general]
+    ActionStatus:
+      type: string
+      enum: [reserved, completed, failed, refunded]
+    ReadingCreateRequest:
+      type: object
+      properties:
+        birth_profile_id: { type: string, format: uuid }
+        topic: { $ref: "#/components/schemas/ReadingTopic" }
+      required: [birth_profile_id, topic]
+    ReadingResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        topic: { $ref: "#/components/schemas/ReadingTopic" }
+        status: { $ref: "#/components/schemas/ActionStatus" }
+        generated_text:
+          oneOf:
+            - type: string
+            - type: "null"
+        created_at: { type: string, format: date-time }
+      required: [id, topic, status, generated_text, created_at]
+
+    # ── OCR ──
+    OcrExtractionSchema:
+      type: object
+      description: |
+        Loose strings (not strict date/time types) — the user confirms
+        extracted values before use, so a slightly-off LLM read shouldn't
+        hard-fail validation.
+      properties:
+        name: { oneOf: [{ type: string }, { type: "null" }] }
+        birth_date: { oneOf: [{ type: string }, { type: "null" }] }
+        birth_time: { oneOf: [{ type: string }, { type: "null" }] }
+        birth_place: { oneOf: [{ type: string }, { type: "null" }] }
+    OcrScanResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/ActionStatus" }
+        extracted_data:
+          oneOf:
+            - $ref: "#/components/schemas/OcrExtractionSchema"
+            - type: "null"
+        created_at: { type: string, format: date-time }
+      required: [id, status, extracted_data, created_at]
+
+    # ── Palm ──
+    PalmFeaturesSchema:
+      type: object
+      description: Structured descriptive fields per major palm line — what's visible, not diagnostic claims.
+      properties:
+        heart_line: { oneOf: [{ type: string }, { type: "null" }] }
+        head_line: { oneOf: [{ type: string }, { type: "null" }] }
+        life_line: { oneOf: [{ type: string }, { type: "null" }] }
+        fate_line: { oneOf: [{ type: string }, { type: "null" }] }
+        overall_impression: { oneOf: [{ type: string }, { type: "null" }] }
+        bhavishyavani: { oneOf: [{ type: string }, { type: "null" }] }
+    PalmReadingResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/ActionStatus" }
+        extracted_features:
+          oneOf:
+            - $ref: "#/components/schemas/PalmFeaturesSchema"
+            - type: "null"
+        created_at: { type: string, format: date-time }
+      required: [id, status, extracted_features, created_at]
+
+    # ── Payments ──
+    OrderCheckoutResponse:
+      type: object
+      properties:
+        order_id: { type: string }
+        amount: { type: integer, description: "In paise" }
+        currency: { type: string, example: INR }
+        key_id: { type: string }
+      required: [order_id, amount, currency, key_id]
+    SubscriptionCheckoutResponse:
+      type: object
+      properties:
+        subscription_id: { type: string }
+        key_id: { type: string }
+      required: [subscription_id, key_id]
+
+    # ── Teaser ──
+    TeaserResponse:
+      type: object
+      properties:
+        sign: { type: integer, minimum: 0, maximum: 11 }
+        sign_name: { type: string, example: "Mesha (Aries)" }
+        topic: { $ref: "#/components/schemas/ReadingTopic" }
+        content: { type: string }
+      required: [sign, sign_name, topic, content]

@@ -29,6 +29,11 @@ _MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/ha
 _MODEL_FILENAME = "hand_landmarker.task"
 _log = get_logger(__name__)
 
+# Logged at import so the value in effect for this worker is visible on
+# startup/reload (settings are read once and lru_cached, so this confirms
+# whether .env changes were actually picked up).
+_log.info("palm_prefilter_config", enable_hand_prefilter=get_settings().palm.enable_hand_prefilter)
+
 
 def _ensure_model_downloaded(settings: Settings) -> Path:
     data_dir = Path(settings.palm.hand_landmarker_model_path)
@@ -79,6 +84,14 @@ def validate_palm_in_frame(image_bytes: bytes) -> PalmValidationResult:
             duration_ms=round((time.perf_counter() - start) * 1000, 2),
         )
         return PalmValidationResult(is_valid=False, reason="Image is too dark — retake in better lighting.")
+
+    # TEMPORARY: skip the MediaPipe hand pre-filter when disabled. MediaPipe's
+    # HandLandmarker FATAL-aborts the whole process on some macOS builds and
+    # the abort can't be caught — so we must not call it at all when it's off.
+    # The brightness check above still runs; accept the image otherwise.
+    if not settings.palm.enable_hand_prefilter:
+        _log.info("palm_prefilter_skipped", reason="hand_prefilter_disabled", brightness=round(brightness, 1))
+        return PalmValidationResult(is_valid=True)
 
     rgb_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.array(rgb_image))

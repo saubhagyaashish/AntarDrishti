@@ -27,6 +27,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
+from app.core.logging import get_logger
 from app.services.entitlement.models import (
     ActionStatus,
     CreditTransaction,
@@ -42,6 +43,8 @@ from app.services.entitlement.models import (
 )
 from app.services.reading_generation.prompts import CURRENT_NARRATIVE_PROMPT_VERSION
 from app.services.reading_generation.topics import ReadingTopic
+
+_log = get_logger(__name__)
 
 ActionRow = TypeVar("ActionRow", ReadingRequest, OcrRequest, PalmAnalysisRequest)
 
@@ -97,6 +100,16 @@ class EntitlementService:
     async def _generic_check_and_reserve(
         self, model: type[ActionRow], user_id: uuid.UUID, cap: int, cost: int, extra_fields: dict
     ) -> ActionRow:
+        # TEMPORARY dev bypass: in development, disable all payment/entitlement
+        # gating — reserve every action as if subscription-backed (cost 0, no
+        # wallet touch) so the full reading/OCR/palm pipeline runs locally
+        # without a day pass or credits. Production still enforces the real
+        # reserve -> run -> confirm/refund gate below. Remove this block once
+        # local payment testing is wired up.
+        if self._settings.core.environment == "development":
+            _log.info("entitlement_dev_bypass", action=model.__tablename__)
+            return await self._reserve_without_wallet(model, user_id, EntitlementSource.SUBSCRIPTION, extra_fields)
+
         period_start = datetime.now(timezone.utc) - timedelta(hours=self._settings.entitlement.day_pass_duration_hours)
 
         subscription = await self._active_subscription(user_id)

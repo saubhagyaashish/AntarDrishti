@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vedic Jyotish - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#8c0c05",
+                        "on-surface": "#1d1d03",
+                        "on-secondary-fixed": "#221b00",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdcc2",
+                        "surface-container-low": "#f8f6c9",
+                        "on-primary-container": "#693800",
+                        "primary-fixed-dim": "#ffb77a",
+                        "tertiary": "#b22b1d",
+                        "on-primary-fixed-variant": "#6d3a00",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fcd400",
+                        "inverse-primary": "#ffb77a",
+                        "tertiary-fixed": "#ffdad4",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#e9c400",
+                        "secondary": "#705d00",
+                        "surface-variant": "#e6e5b9",
+                        "surface-dim": "#dedcb1",
+                        "tertiary-container": "#ff9585",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fefccf",
+                        "on-tertiary-fixed": "#410000",
+                        "outline": "#887364",
+                        "on-tertiary-fixed-variant": "#8f0f07",
+                        "error": "#ba1a1a",
+                        "on-background": "#1d1d03",
+                        "on-primary-fixed": "#2e1500",
+                        "inverse-on-surface": "#f5f3c7",
+                        "tertiary-fixed-dim": "#ffb4a8",
+                        "surface": "#fefccf",
+                        "on-secondary": "#ffffff",
+                        "primary": "#8f4e00",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fefccf",
+                        "surface-container-high": "#eceabe",
+                        "primary-container": "#ff9933",
+                        "secondary-fixed": "#ffe16d",
+                        "on-secondary-container": "#6e5c00",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-surface-variant": "#554336",
+                        "outline-variant": "#dbc2b0",
+                        "inverse-surface": "#323214",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f2f0c4",
+                        "surface-tint": "#8f4e00",
+                        "surface-container-highest": "#e6e5b9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "section-gap": "40px",
+                        "gutter": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Work Sans"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "caption": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .mandala-bg {
+            background-image: radial-gradient(circle at center, transparent 0%, transparent 40%, rgba(143, 78, 0, 0.03) 40%, rgba(143, 78, 0, 0.03) 41%, transparent 41%, transparent 100%),
+                              radial-gradient(circle at center, transparent 0%, transparent 50%, rgba(143, 78, 0, 0.03) 50%, rgba(143, 78, 0, 0.03) 51%, transparent 51%, transparent 100%),
+                              conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(143, 78, 0, 0.02) 10deg, transparent 20deg, rgba(143, 78, 0, 0.02) 30deg, transparent 40deg, rgba(143, 78, 0, 0.02) 50deg, transparent 60deg, rgba(143, 78, 0, 0.02) 70deg, transparent 80deg, rgba(143, 78, 0, 0.02) 90deg, transparent 100deg, rgba(143, 78, 0, 0.02) 110deg, transparent 120deg, rgba(143, 78, 0, 0.02) 130deg, transparent 140deg, rgba(143, 78, 0, 0.02) 150deg, transparent 160deg, rgba(143, 78, 0, 0.02) 170deg, transparent 180deg, rgba(143, 78, 0, 0.02) 190deg, transparent 200deg, rgba(143, 78, 0, 0.02) 210deg, transparent 220deg, rgba(143, 78, 0, 0.02) 230deg, transparent 240deg, rgba(143, 78, 0, 0.02) 250deg, transparent 260deg, rgba(143, 78, 0, 0.02) 270deg, transparent 280deg, rgba(143, 78, 0, 0.02) 290deg, transparent 300deg, rgba(143, 78, 0, 0.02) 310deg, transparent 320deg, rgba(143, 78, 0, 0.02) 330deg, transparent 340deg, rgba(143, 78, 0, 0.02) 350deg, transparent 360deg);
+            background-size: 200px 200px;
+            background-position: center;
+        }
+        .vedic-corner {
+            position: relative;
+        }
+        .vedic-corner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            border-top: 1px solid #ffdcc2;
+            border-right: 1px solid #ffdcc2;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+<div class="fixed inset-0 mandala-bg -z-10 pointer-events-none"></div>
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim w-full top-0 sticky border-b border-outline-variant/50 z-40">
+<div class="flex justify-between items-center px-container-margin py-unit w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img alt="User profile portrait" class="w-full h-full object-cover" data-alt="A subtle, soft-focus portrait of a user in natural, warm lighting. The image is minimalist and blends well with a cream and saffron Vedic astrological interface, maintaining a serene and premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtvaD0rFzN3ZbSLTZu2g7nIYD5c67ICVm0-z56krGi2zpptoLbJJsM1APXs29pi3UwRb7eIAgyHmKqymrjdvu5yIQS3J4-__gIbitc7czcxaE-ajw6pHfAvH7x3M5ME0KXD4lZ6uXb_5pDqYZkZAen9LmRiUKHyFZM6Bg7VuWUftF7b6wSV2gHIvK4rglKUgT4C21roa1-P60tVodQsXa0FHVfyyk_tyiZ5T672JZny7JDb2BqpOx1"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Vedic Jyotish</h1>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="flex items-center gap-2 text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1" href="#">
+<span class="material-symbols-outlined text-xl">qr_code_2</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">auto_graph</span>
+<span class="font-label-md text-label-md">Kundli</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">back_hand</span>
+<span class="font-label-md text-label-md">Palmistry</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">support_agent</span>
+<span class="font-label-md text-label-md">Consult</span>
+</a>
+</nav>
+<button class="p-2 text-primary dark:text-primary-fixed-dim hover:bg-primary-container/10 transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Sidebar / Navigation Drawer (Desktop) -->
+<aside class="hidden md:block md:col-span-3">
+<div class="bg-surface dark:bg-surface-container h-full rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden sticky top-[88px]">
+<div class="p-container-margin border-b border-outline-variant/20">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border-2 border-secondary-fixed">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A subtle, soft-focus portrait of Aravind Sharma in natural, warm lighting. The image is minimalist and blends well with a cream and saffron Vedic astrological interface, maintaining a serene and premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW40xTIEbxntFozUxPtNWLNoF_8hJFT0_aX3dfyCoXo0YJRRvFJHmf5Yk7jdSAdepLP9jMxwzVo3tK78CBG06n9xKevqhkgJ4YBLcBv2MLLVU1RGTIsLdTL0QfNzsW9w0HDbGTobG6h8A_K5S6shT3SkCKBA7VoEsm1G_Y20-mGN4u9gM2VDzaGdHANSezRsX1X2ZAhfVw6f4EXRcd_Hah8QRLBShCIYCQ1W2pFrnQUv5eR6M4ivEb"/>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Aravind Sharma</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Born: Delhi, India</p>
+<p class="font-caption text-caption text-on-surface-variant/80 mt-1">Sun Sign: Leo</p>
+</div>
+<nav class="flex flex-col p-container-margin gap-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">brightness_7</span>
+<span class="font-label-md text-label-md">Daily Panchang</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface dark:text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">diamond</span>
+<span class="font-label-md text-label-md">Gemstone Guide</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface dark:text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span class="font-label-md text-label-md">Vedic Rituals</span>
+</a>
+<div class="my-2 border-t border-outline-variant/20"></div>
+<a class="flex items-center gap-3 p-3 text-on-surface dark:text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface dark:text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Support</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="md:col-span-9 space-y-section-gap">
+<!-- Daily Panchang Bento -->
+<section>
+<div class="flex items-center gap-2 mb-6 justify-center md:justify-start">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">brightness_high</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary">Daily Panchang</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low border border-secondary-fixed/50 rounded-xl p-4 flex flex-col items-center justify-center text-center vedic-corner shadow-[0_2px_10px_rgba(143,12,5,0.05)] transition-transform hover:-translate-y-1">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider mb-2">Tithi</span>
+<span class="font-headline-md text-headline-md text-on-surface">Shukla Navami</span>
+</div>
+<div class="bg-surface-container-low border border-secondary-fixed/50 rounded-xl p-4 flex flex-col items-center justify-center text-center vedic-corner shadow-[0_2px_10px_rgba(143,12,5,0.05)] transition-transform hover:-translate-y-1">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider mb-2">Nakshatra</span>
+<span class="font-headline-md text-headline-md text-on-surface">Pushya</span>
+</div>
+<div class="bg-surface-container-low border border-secondary-fixed/50 rounded-xl p-4 flex flex-col items-center justify-center text-center vedic-corner shadow-[0_2px_10px_rgba(143,12,5,0.05)] transition-transform hover:-translate-y-1">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider mb-2">Yoga</span>
+<span class="font-headline-md text-headline-md text-on-surface">Vriddhi</span>
+</div>
+<div class="bg-surface-container-low border border-secondary-fixed/50 rounded-xl p-4 flex flex-col items-center justify-center text-center vedic-corner shadow-[0_2px_10px_rgba(143,12,5,0.05)] transition-transform hover:-translate-y-1">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider mb-2">Karana</span>
+<span class="font-headline-md text-headline-md text-on-surface">Balava</span>
+</div>
+</div>
+</section>
+<!-- Daily Horoscope Card -->
+<section class="bg-surface-container rounded-xl border border-secondary-fixed shadow-[0_4px_20px_rgba(143,12,5,0.05)] overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-primary" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+</div>
+<div class="p-8">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">wb_sunny</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Leo Horoscope</h3>
+<p class="font-caption text-caption text-on-surface-variant">For Today, 14th August</p>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed max-w-3xl">
+                        The Sun's position today enhances your natural leadership qualities. A favorable aspect from Jupiter suggests financial gains through collaborative efforts. However, Mars indicates a need to control impulsiveness in personal conversations. Focus on grounded communication and harness your creative energy for professional projects.
+                    </p>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-fixed/20 text-on-secondary-fixed-variant font-label-md text-label-md rounded-md">Lucky Color: Gold</span>
+<span class="px-3 py-1 bg-secondary-fixed/20 text-on-secondary-fixed-variant font-label-md text-label-md rounded-md">Lucky Number: 1</span>
+</div>
+</div>
+</section>
+<!-- Quick Access Grid -->
+<section>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 text-center md:text-left">Astrological Services</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<button class="group flex flex-col items-center justify-center p-8 bg-surface border border-outline-variant/30 rounded-xl hover:border-secondary-fixed hover:bg-surface-container-low transition-all duration-300 shadow-[0_2px_8px_rgba(143,12,5,0.02)] hover:shadow-[0_8px_16px_rgba(143,12,5,0.08)]">
+<div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_graph</span>
+</div>
+<span class="font-headline-md text-[20px] text-on-surface">Create Kundli</span>
+<span class="font-caption text-caption text-on-surface-variant mt-2 text-center">Generate detailed birth charts</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-8 bg-surface border border-outline-variant/30 rounded-xl hover:border-secondary-fixed hover:bg-surface-container-low transition-all duration-300 shadow-[0_2px_8px_rgba(143,12,5,0.02)] hover:shadow-[0_8px_16px_rgba(143,12,5,0.08)]">
+<div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">back_hand</span>
+</div>
+<span class="font-headline-md text-[20px] text-on-surface">Palm Reading</span>
+<span class="font-caption text-caption text-on-surface-variant mt-2 text-center">Analyze life lines and future</span>
+</button>
+<button class="group flex flex-col items-center justify-center p-8 bg-surface border border-outline-variant/30 rounded-xl hover:border-secondary-fixed hover:bg-surface-container-low transition-all duration-300 shadow-[0_2px_8px_rgba(143,12,5,0.02)] hover:shadow-[0_8px_16px_rgba(143,12,5,0.08)]">
+<div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-headline-md text-[20px] text-on-surface">Matchmaking</span>
+<span class="font-caption text-caption text-on-surface-variant mt-2 text-center">Check Ashtakoot Guna Milan</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-container-low fixed bottom-0 w-full z-50 border-t border-secondary-fixed/30">
+<div class="flex justify-around items-center w-full px-2 pb-2 pt-1">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl">auto_graph</span>
+<span class="font-label-md text-label-md mt-1">Kundli</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl">back_hand</span>
+<span class="font-label-md text-label-md mt-1">Palmistry</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-xl">support_agent</span>
+<span class="font-label-md text-label-md mt-1">Consult</span>
+</a>
+</div>
+</nav>
+</body></html>

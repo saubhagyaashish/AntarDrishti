@@ -23,6 +23,7 @@ from app.core.config import get_settings
 from app.core.db import async_session_factory
 from app.core.logging import get_logger
 from app.core.redis import get_redis
+from app.core.worker_loop import run_coro_sync
 from app.services.chart_calc.cache import ChartCacheStore, compute_cache_key
 from app.services.chart_calc.engine import compute_chart
 from app.services.entitlement.models import ReadingRequest
@@ -62,6 +63,27 @@ async def _run(reading_request_id: str) -> None:
                 lambda: compute_chart(profile.birth_datetime_utc, profile.latitude, profile.longitude),
             )
 
+            from sqlalchemy import select
+            from app.services.entitlement.models import ActionStatus, PalmAnalysisRequest
+            import json
+
+            palm_stmt = (
+                select(PalmAnalysisRequest)
+                .where(
+                    PalmAnalysisRequest.birth_profile_id == reading_request.birth_profile_id,
+                    PalmAnalysisRequest.status == ActionStatus.COMPLETED,
+                    PalmAnalysisRequest.extracted_features.is_not(None),
+                )
+                .order_by(PalmAnalysisRequest.created_at.desc())
+                .limit(1)
+            )
+            palm_res = await db.execute(palm_stmt)
+            latest_palm = palm_res.scalar_one_or_none()
+
+            context_data = {"chart": chart.model_dump()}
+            if latest_palm and latest_palm.extracted_features:
+                context_data["palm_features"] = latest_palm.extracted_features
+
             topic = ReadingTopic(reading_request.topic)
             prompt = build_narrative_prompt(topic, reading_request.prompt_version)
             narrative_client = get_narrative_client(settings)
@@ -72,7 +94,7 @@ async def _run(reading_request_id: str) -> None:
                 async for chunk in narrative_client.generate_stream(
                     prompt=prompt,
                     temperature=settings.llm.narrative_temperature,
-                    chart_context=chart.model_dump_json(),
+                    chart_context=json.dumps(context_data, default=str),
                 )
             ]
             duration_ms = (time.perf_counter() - start) * 1000
@@ -99,5 +121,10 @@ async def _run(reading_request_id: str) -> None:
 
 def generate_reading_job(reading_request_id: str) -> None:
     """Sync entrypoint — RQ jobs are sync functions; our stack (DB, LLM
-    clients) is async, so this is the one place that bridges the two."""
-    asyncio.run(_run(reading_request_id))
+    clients) is async, so this is the one place that bridges the two.
+
+    Runs on the worker's shared persistent loop (run_coro_sync) rather than
+    `asyncio.run` — the async DB engine and Redis client bind connections to
+    the loop active at first use, so a throwaway loop per job would leave
+    pooled connections attached to a dead loop."""
+    run_coro_sync(_run(reading_request_id))

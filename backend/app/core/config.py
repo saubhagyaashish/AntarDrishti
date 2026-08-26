@@ -164,6 +164,12 @@ class PalmAnalysisConfig(BaseSettings):
     hand_landmarker_model_path: str = "app/services/palm_analysis/data"
     min_hand_detection_confidence: float = 0.5
     min_brightness_threshold: float = 40.0  # mean 0-255 grayscale brightness
+    # TEMPORARY: MediaPipe's HandLandmarker FATAL-aborts the whole process on
+    # some macOS builds (DrishtiMetalHelper "Service is unavailable"), and the
+    # abort can't be caught from Python. Disable the hand pre-filter locally so
+    # the API stays up — only the cheap brightness check runs. Flip to true
+    # (or remove this gate) once MediaPipe works again on the host.
+    enable_hand_prefilter: bool = True
 
 
 class LoggingConfig(BaseSettings):
