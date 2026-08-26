@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Ephemeris kernel — fetched by Skyfield's Loader on first run, not source
+app/services/chart_calc/data/
+
+# MediaPipe Hand Landmarker model — fetched on first use, not source
+app/services/palm_analysis/data/
+
+# Reference-fixture generation is a throwaway local venv per Phase 1 plan —
+# never committed, never part of the real dependency set
+scripts/.oracle-venv/

@@ -1,0 +1,39 @@
+# Phase 0 — core app + config
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy[asyncio]
+asyncpg
+alembic
+python-multipart
+
+# Phase 0 — test harness
+pytest
+pytest-asyncio
+httpx
+
+# Phase 1 — Chart Calculation Service
+skyfield
+
+# Phase 2 — Profile & Auth
+argon2-cffi
+pyjwt
+timezonefinder
+tzdata
+pydantic[email]
+
+# Phase 3 — Entitlement & Payments
+redis
+rq
+razorpay
+
+# Phase 4/5 — Reading Generation, OCR/Ingestion, Palm Analysis
+anthropic
+ollama
+mediapipe
+boto3
+Pillow
+
+# Phase 6 — Hardening
+structlog

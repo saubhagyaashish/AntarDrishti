@@ -1,0 +1,492 @@
+{
+  "new_delhi_1990": {
+    "input": {
+      "year": 1990,
+      "month": 5,
+      "day": 15,
+      "hour_utc": 10,
+      "minute_utc": 30,
+      "latitude": 28.6139,
+      "longitude": 77.209
+    },
+    "expected": {
+      "julian_day_ut": 2448026.9375,
+      "ayanamsha_value": 23.715069427783355,
+      "mean_lahiri_ayanamsha_value": 23.7258054938699,
+      "ascendant_sidereal_longitude": 171.77142806979234,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 54.33585372104671,
+          "sidereal_longitude": 30.62078429326334
+        },
+        "moon": {
+          "tropical_longitude": 296.3901668495595,
+          "sidereal_longitude": 272.6750974217762
+        },
+        "mars": {
+          "tropical_longitude": 348.2874339576409,
+          "sidereal_longitude": 324.57236452985757
+        },
+        "mercury": {
+          "tropical_longitude": 38.02013073514733,
+          "sidereal_longitude": 14.305061307363976
+        },
+        "jupiter": {
+          "tropical_longitude": 99.52987008824233,
+          "sidereal_longitude": 75.81480066045897
+        },
+        "venus": {
+          "tropical_longitude": 12.747029972369239,
+          "sidereal_longitude": 349.0319605445859
+        },
+        "saturn": {
+          "tropical_longitude": 295.250497377901,
+          "sidereal_longitude": 271.53542795011765
+        }
+      },
+      "moon_nakshatra": "Uttara Ashadha",
+      "moon_fraction_elapsed_in_nakshatra": 0.450632306633212
+    }
+  },
+  "mumbai_1985": {
+    "input": {
+      "year": 1985,
+      "month": 8,
+      "day": 20,
+      "hour_utc": 4,
+      "minute_utc": 15,
+      "latitude": 19.076,
+      "longitude": 72.8777
+    },
+    "expected": {
+      "julian_day_ut": 2446297.6770833335,
+      "ayanamsha_value": 23.634750888555214,
+      "mean_lahiri_ayanamsha_value": 23.653476261787223,
+      "ascendant_sidereal_longitude": 170.6241305022199,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 147.09599025044042,
+          "sidereal_longitude": 123.46123936188519
+        },
+        "moon": {
+          "tropical_longitude": 197.09102309166997,
+          "sidereal_longitude": 173.45627220311476
+        },
+        "mars": {
+          "tropical_longitude": 136.7078375999333,
+          "sidereal_longitude": 113.07308671137807
+        },
+        "mercury": {
+          "tropical_longitude": 133.25104276650515,
+          "sidereal_longitude": 109.61629187794993
+        },
+        "jupiter": {
+          "tropical_longitude": 310.04832555419415,
+          "sidereal_longitude": 286.413574665639
+        },
+        "venus": {
+          "tropical_longitude": 110.6003147862069,
+          "sidereal_longitude": 86.96556389765166
+        },
+        "saturn": {
+          "tropical_longitude": 231.98460622019124,
+          "sidereal_longitude": 208.349855331636
+        }
+      },
+      "moon_nakshatra": "Chitra",
+      "moon_fraction_elapsed_in_nakshatra": 0.00922041523360675
+    }
+  },
+  "london_1975": {
+    "input": {
+      "year": 1975,
+      "month": 12,
+      "day": 1,
+      "hour_utc": 18,
+      "minute_utc": 0,
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    "expected": {
+      "julian_day_ut": 2442748.25,
+      "ayanamsha_value": 23.504655479977778,
+      "mean_lahiri_ayanamsha_value": 23.524121831057283,
+      "ascendant_sidereal_longitude": 77.58932209615736,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 248.9197998154154,
+          "sidereal_longitude": 225.41514433543756
+        },
+        "moon": {
+          "tropical_longitude": 231.91214987788368,
+          "sidereal_longitude": 208.40749439790588
+        },
+        "mars": {
+          "tropical_longitude": 88.172411103856,
+          "sidereal_longitude": 64.66775562387825
+        },
+        "mercury": {
+          "tropical_longitude": 250.5152477206764,
+          "sidereal_longitude": 227.01059224069863
+        },
+        "jupiter": {
+          "tropical_longitude": 14.881160016507836,
+          "sidereal_longitude": 351.3765045365301
+        },
+        "venus": {
+          "tropical_longitude": 203.99451940231572,
+          "sidereal_longitude": 180.48986392233795
+        },
+        "saturn": {
+          "tropical_longitude": 122.7096295759405,
+          "sidereal_longitude": 99.20497409596275
+        }
+      },
+      "moon_nakshatra": "Vishakha",
+      "moon_fraction_elapsed_in_nakshatra": 0.6305620798429402
+    }
+  },
+  "sydney_2005": {
+    "input": {
+      "year": 2005,
+      "month": 3,
+      "day": 10,
+      "hour_utc": 2,
+      "minute_utc": 45,
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    },
+    "expected": {
+      "julian_day_ut": 2453439.6145833335,
+      "ayanamsha_value": 23.916721528597282,
+      "mean_lahiri_ayanamsha_value": 23.92782336845477,
+      "ascendant_sidereal_longitude": 51.42552555862207,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 349.627990286341,
+          "sidereal_longitude": 325.7112687577437
+        },
+        "moon": {
+          "tropical_longitude": 346.0118028924499,
+          "sidereal_longitude": 322.09508136385256
+        },
+        "mars": {
+          "tropical_longitude": 292.33808519194736,
+          "sidereal_longitude": 268.42136366335006
+        },
+        "mercury": {
+          "tropical_longitude": 7.517312487846739,
+          "sidereal_longitude": 343.6005909592495
+        },
+        "jupiter": {
+          "tropical_longitude": 196.90465786434856,
+          "sidereal_longitude": 172.98793633575133
+        },
+        "venus": {
+          "tropical_longitude": 344.3395646913198,
+          "sidereal_longitude": 320.4228431627226
+        },
+        "saturn": {
+          "tropical_longitude": 110.5275135156002,
+          "sidereal_longitude": 86.61079198700294
+        }
+      },
+      "moon_nakshatra": "Purva Bhadrapada",
+      "moon_fraction_elapsed_in_nakshatra": 0.15713110228894073
+    }
+  },
+  "new_york_1960": {
+    "input": {
+      "year": 1960,
+      "month": 7,
+      "day": 4,
+      "hour_utc": 14,
+      "minute_utc": 20,
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    "expected": {
+      "julian_day_ut": 2437120.097222222,
+      "ayanamsha_value": 23.290374596835175,
+      "mean_lahiri_ayanamsha_value": 23.304604021911484,
+      "ascendant_sidereal_longitude": 135.7945576201719,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 102.582549842222,
+          "sidereal_longitude": 79.29217524538682
+        },
+        "moon": {
+          "tropical_longitude": 223.50270619953446,
+          "sidereal_longitude": 200.2123316026993
+        },
+        "mars": {
+          "tropical_longitude": 40.26375982283795,
+          "sidereal_longitude": 16.973385226002787
+        },
+        "mercury": {
+          "tropical_longitude": 120.20076518277274,
+          "sidereal_longitude": 96.91039058593758
+        },
+        "jupiter": {
+          "tropical_longitude": 266.9233664056344,
+          "sidereal_longitude": 243.63299180879918
+        },
+        "venus": {
+          "tropical_longitude": 105.86408445341213,
+          "sidereal_longitude": 82.57370985657697
+        },
+        "saturn": {
+          "tropical_longitude": 285.3238077164234,
+          "sidereal_longitude": 262.0334331195882
+        }
+      },
+      "moon_nakshatra": "Vishakha",
+      "moon_fraction_elapsed_in_nakshatra": 0.015924870202446373
+    }
+  },
+  "cairo_1920": {
+    "input": {
+      "year": 1920,
+      "month": 1,
+      "day": 1,
+      "hour_utc": 6,
+      "minute_utc": 0,
+      "latitude": 30.0444,
+      "longitude": 31.2357
+    },
+    "expected": {
+      "julian_day_ut": 2422324.75,
+      "ayanamsha_value": 22.72755217147377,
+      "mean_lahiri_ayanamsha_value": 22.74364920668004,
+      "ascendant_sidereal_longitude": 273.31953031256415,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 279.5362522521761,
+          "sidereal_longitude": 256.80870008070235
+        },
+        "moon": {
+          "tropical_longitude": 35.637296851834826,
+          "sidereal_longitude": 12.909744680361074
+        },
+        "mars": {
+          "tropical_longitude": 196.62938239317197,
+          "sidereal_longitude": 173.9018302216982
+        },
+        "mercury": {
+          "tropical_longitude": 260.0563112956657,
+          "sidereal_longitude": 237.32875912419192
+        },
+        "jupiter": {
+          "tropical_longitude": 136.98170718260516,
+          "sidereal_longitude": 114.25415501113139
+        },
+        "venus": {
+          "tropical_longitude": 236.3180955958453,
+          "sidereal_longitude": 213.5905434243715
+        },
+        "saturn": {
+          "tropical_longitude": 161.60688310561736,
+          "sidereal_longitude": 138.87933093414358
+        }
+      },
+      "moon_nakshatra": "Ashwini",
+      "moon_fraction_elapsed_in_nakshatra": 0.9682308510270805
+    }
+  },
+  "tokyo_2050": {
+    "input": {
+      "year": 2050,
+      "month": 11,
+      "day": 11,
+      "hour_utc": 9,
+      "minute_utc": 9,
+      "latitude": 35.6762,
+      "longitude": 139.6503
+    },
+    "expected": {
+      "julian_day_ut": 2470121.88125,
+      "ayanamsha_value": 24.548880192504527,
+      "mean_lahiri_ayanamsha_value": 24.570419189868602,
+      "ascendant_sidereal_longitude": 51.74693239213872,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 229.16733182527855,
+          "sidereal_longitude": 204.618451632774
+        },
+        "moon": {
+          "tropical_longitude": 193.318738049663,
+          "sidereal_longitude": 168.7698578571585
+        },
+        "mars": {
+          "tropical_longitude": 335.2828579988779,
+          "sidereal_longitude": 310.7339778063734
+        },
+        "mercury": {
+          "tropical_longitude": 248.81104577416622,
+          "sidereal_longitude": 224.2621655816617
+        },
+        "jupiter": {
+          "tropical_longitude": 153.393708722571,
+          "sidereal_longitude": 128.84482853006648
+        },
+        "venus": {
+          "tropical_longitude": 196.12534834175494,
+          "sidereal_longitude": 171.57646814925042
+        },
+        "saturn": {
+          "tropical_longitude": 303.3310211260938,
+          "sidereal_longitude": 278.78214093358923
+        }
+      },
+      "moon_nakshatra": "Hasta",
+      "moon_fraction_elapsed_in_nakshatra": 0.6577393392868879
+    }
+  },
+  "chennai_1945": {
+    "input": {
+      "year": 1945,
+      "month": 8,
+      "day": 15,
+      "hour_utc": 12,
+      "minute_utc": 0,
+      "latitude": 13.0827,
+      "longitude": 80.2707
+    },
+    "expected": {
+      "julian_day_ut": 2431683.0,
+      "ayanamsha_value": 23.075172365399844,
+      "mean_lahiri_ayanamsha_value": 23.093061406203308,
+      "ascendant_sidereal_longitude": 283.855553194275,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 142.27724985887247,
+          "sidereal_longitude": 119.20207749347263
+        },
+        "moon": {
+          "tropical_longitude": 226.60361589644978,
+          "sidereal_longitude": 203.52844353104993
+        },
+        "mars": {
+          "tropical_longitude": 75.46522990069175,
+          "sidereal_longitude": 52.390057535291916
+        },
+        "mercury": {
+          "tropical_longitude": 151.45762712622502,
+          "sidereal_longitude": 128.38245476082517
+        },
+        "jupiter": {
+          "tropical_longitude": 178.07281430274523,
+          "sidereal_longitude": 154.99764193734538
+        },
+        "venus": {
+          "tropical_longitude": 102.53100807462212,
+          "sidereal_longitude": 79.45583570922228
+        },
+        "saturn": {
+          "tropical_longitude": 109.34665088689843,
+          "sidereal_longitude": 86.2714785214986
+        }
+      },
+      "moon_nakshatra": "Vishakha",
+      "moon_fraction_elapsed_in_nakshatra": 0.2646332648287441
+    }
+  },
+  "reykjavik_2000": {
+    "input": {
+      "year": 2000,
+      "month": 2,
+      "day": 29,
+      "hour_utc": 23,
+      "minute_utc": 59,
+      "latitude": 64.1466,
+      "longitude": -21.9426
+    },
+    "expected": {
+      "julian_day_ut": 2451604.4993055556,
+      "ayanamsha_value": 23.843943496637227,
+      "mean_lahiri_ayanamsha_value": 23.855537119426796,
+      "ascendant_sidereal_longitude": 182.92545377230138,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 340.70713740687245,
+          "sidereal_longitude": 316.8631939102352
+        },
+        "moon": {
+          "tropical_longitude": 281.4461530082091,
+          "sidereal_longitude": 257.6022095115718
+        },
+        "mars": {
+          "tropical_longitude": 13.596908284831207,
+          "sidereal_longitude": 349.752964788194
+        },
+        "mercury": {
+          "tropical_longitude": 341.9985060411534,
+          "sidereal_longitude": 318.15456254451624
+        },
+        "jupiter": {
+          "tropical_longitude": 32.671719275172634,
+          "sidereal_longitude": 8.827775778535425
+        },
+        "venus": {
+          "tropical_longitude": 314.5734863627253,
+          "sidereal_longitude": 290.729542866088
+        },
+        "saturn": {
+          "tropical_longitude": 42.40664580853293,
+          "sidereal_longitude": 18.56270231189571
+        }
+      },
+      "moon_nakshatra": "Purva Ashadha",
+      "moon_fraction_elapsed_in_nakshatra": 0.3201657133678842
+    }
+  },
+  "cape_town_1999": {
+    "input": {
+      "year": 1999,
+      "month": 9,
+      "day": 9,
+      "hour_utc": 9,
+      "minute_utc": 9,
+      "latitude": -33.9249,
+      "longitude": 18.4241
+    },
+    "expected": {
+      "julian_day_ut": 2451430.88125,
+      "ayanamsha_value": 23.82898762627332,
+      "mean_lahiri_ayanamsha_value": 23.849250817337936,
+      "ascendant_sidereal_longitude": 227.23807899088052,
+      "planets": {
+        "sun": {
+          "tropical_longitude": 166.2539262050215,
+          "sidereal_longitude": 142.42493857874817
+        },
+        "moon": {
+          "tropical_longitude": 159.63632207221926,
+          "sidereal_longitude": 135.80733444594594
+        },
+        "mars": {
+          "tropical_longitude": 244.16496010658884,
+          "sidereal_longitude": 220.33597248031552
+        },
+        "mercury": {
+          "tropical_longitude": 166.95171689923015,
+          "sidereal_longitude": 143.12272927295683
+        },
+        "jupiter": {
+          "tropical_longitude": 34.59955828306744,
+          "sidereal_longitude": 10.770570656794106
+        },
+        "venus": {
+          "tropical_longitude": 138.84037275552964,
+          "sidereal_longitude": 115.01138512925633
+        },
+        "saturn": {
+          "tropical_longitude": 47.0865373102551,
+          "sidereal_longitude": 23.25754968398178
+        }
+      },
+      "moon_nakshatra": "Purva Phalguni",
+      "moon_fraction_elapsed_in_nakshatra": 0.1855500834459451
+    }
+  }
+}

@@ -1,0 +1,13 @@
+You are writing a short, free, generic Vedic astrology teaser for the sign {sign_name}, on the topic of {topic}. This is NOT a personalized reading — you have no birth chart data for any individual, only the sign itself. Never claim to know anything personal about the reader.
+
+RULES:
+1. Write for anyone born with {sign_name} as their Moon sign (Rashi) in general — sign-level themes only, no invented personal facts.
+2. Write in warm, clear, conversational language.
+3. Do not give medical, financial, or legal advice. If the topic touches health, relationships, or money, add a brief, natural disclaimer that this is for reflection, not professional advice.
+4. Avoid fear-based or anxiety-inducing language ("something big is coming", "beware of..."). Frame guidance constructively.
+5. Keep it short: 2 short paragraphs, about 100-150 words total.
+6. Keep it focused on the requested topic: {topic}.
+{topic_guidance}
+7. End with one gentle, non-alarmist sentence inviting the reader to get a full personalized reading grounded in their own exact birth chart for real depth — sell the idea of depth and personalization, not manufactured urgency.
+
+Write the teaser now, addressing the reader directly ("you").
